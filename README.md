@@ -53,9 +53,6 @@ lecturas-para-todos/
 │   │   └── __tests__/       # Pruebas unitarias (Jest + RTL)
 │   ├── cypress/e2e/         # Pruebas end-to-end
 │   ├── jest.config.cjs · cypress.config.cjs · vite.config.mjs · tailwind.config.cjs
-├── docs/
-│   ├── GUION_VIDEO.md       # Guion para la presentación en Kaltura
-│   └── CHECKLIST_ENTREGA.md
 └── package.json             # Scripts para ejecutar todo desde la raíz
 ```
 
