@@ -1,0 +1,20 @@
+{
+  "name": "lecturas-para-todos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evaluación final transversal - Desarrollo Frontend II (PFY2202)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "api": "npm --prefix backend start",
+    "web": "npm --prefix frontend run dev",
+    "dev": "concurrently -k -n api,web \"npm run api\" \"npm run web\"",
+    "test:api": "npm --prefix backend test",
+    "test:unit": "npm --prefix frontend run test:coverage",
+    "test:e2e": "concurrently -k -s first -n api,web,cy \"npm run api\" \"npm run web\" \"wait-on -t 60000 http://localhost:4000/api/health http://localhost:5173 && npm --prefix frontend run cy:run && npm --prefix frontend run coverage:e2e && npm --prefix frontend run coverage:e2e:check\"",
+    "cy:open": "npm --prefix frontend run cy:open"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "wait-on": "^8.0.1"
+  }
+}
